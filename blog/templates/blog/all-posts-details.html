@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}
+    My_blog
+{% endblock  %}
+
+{% block content %}
+
+    {% if post_comment.errors %}
+        <div id="alert">
+            <h2>SAVING THE COMMENT HAS FAILED!</h2>
+            <p>please check the comment, something has went wrong while saving</p>
+            <a href="#comment-form">fix!</a>
+        </div>
+    {% endif %}
+
+    <section id="summary">
+        <h2>{{ post.title | title }}</h2>
+        <div>
+            {% for tag in post_tags %}
+                <span class="tags" >{{ tag.captions | title }}</span>
+            {% endfor %}
+        </div>
+        <div id="read-later">
+            <form action="{% url "read-later" %}" method="POST">
+                {% csrf_token %}
+                <input type="hidden" value="{{ post.id}}" name="post_id">
+                {% if save_for_later %}
+                <button>Remove_read_later</button>
+                {% else %}
+                    <button>READ LATER</button>
+                {% endif %}
+            </form>
+        </div>
+        <article>
+            <img src="{{ post.image.url }}" alt="{{ post.title }}" / >
+            <address>By <a class="mail" href="mailto:{{ post.author.e_mail}}">{{ post.author | title }}</a></address>
+            <div>
+                last updated on <time>{{ post.date|date:"d M Y" }}</time>
+            </div>
+        </article>
+    </section>
+
+    <main>
+        {{ post.content|linebreaks }}
+    </main>
+
+    <section id="comments">
+        <ul>
+            {% for comment in comments %}
+            <li>
+                <h3>{{ comment.user_name }}</h3>
+                <p>{{ comment.text }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section id="comment-form">
+        <h1>Your Comments</h1>
+        <form action="{% url "post-details-page" post.slug %}" method="POST" >
+            {% csrf_token %}
+            <div class="form-control" {% if post_comment.errors %}invalid{% endif %}>
+                {{ post_comment }}
+            </div>
+            <button>Save Comment</button>
+        </form>
+    </section>
+{% endblock %}

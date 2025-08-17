@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}
+    My_blog
+{% endblock  %}
+
+{% block content %}
+
+    <section id="welcome">
+        <header>
+            <img src="static/face.jpeg" alt="Vishal- The author of this blog." />
+            <h2>VISHAL'S blog</h2>
+        </header>
+        <p>Hi I am vishal, I love to watch cricket.</p>
+    </section>
+
+    <section id="latest-posts">
+        <h2>My latest thought</h2>
+        <ul>
+            {% for post in posts %}
+                {% include "blog/includes/post.html" %}
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section id="about">    
+        <h2>WHAT I DO</h2>
+        <p>I love programming, exploring new things about technologies, wildlife and many more!</p>
+        <p>I have started my coding life when I is in class 11 and first coding language was python and then I learnt SQL!</p>
+        <p>then after joining the college i learnt C language!</p>
+    </section>
+{% endblock  %}
